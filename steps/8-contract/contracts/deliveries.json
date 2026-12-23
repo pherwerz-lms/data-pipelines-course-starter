@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "A finished delivery, as the delivery API sends it",
+  "description": "Owner: the API team. Reader: the data team.",
+  "type": "object",
+  "required": ["delivery_id", "order_id", "rider", "times", "distance_km", "stops"],
+  "properties": {
+    "delivery_id": {"type": "string", "pattern": "^D[0-9]+$"},
+    "order_id": {"type": "string"},
+    "rider": {
+      "type": "object",
+      "required": ["id", "vehicle"],
+      "properties": {"id": {"type": "string"}, "vehicle": {"enum": ["motorcycle", "bicycle", "van"]}}
+    },
+    "times": {
+      "type": "object",
+      "required": ["picked_up", "delivered"],
+      "properties": {"picked_up": {"type": "string"}, "delivered": {"type": "string"}}
+    },
+    "distance_km": {"type": "number", "minimum": 0},
+    "stops": {"type": "array", "minItems": 2},
+    "rating": {"type": ["integer", "null"], "minimum": 1, "maximum": 5}
+  }
+}

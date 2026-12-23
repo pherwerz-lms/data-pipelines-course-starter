@@ -1,0 +1,9 @@
+.venv/
+.env
+__pycache__/
+data/
+inbox/
+logs/
+dbt/target/
+dbt/logs/
+.pytest_cache/

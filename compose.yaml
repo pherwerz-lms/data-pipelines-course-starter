@@ -1,0 +1,106 @@
+# The course stack. "docker compose up -d --wait" starts the two sources. Airflow joins in module 5.
+name: pipelines
+
+x-airflow: &airflow
+  build: ./stack
+  image: pipelines-airflow
+  user: "${AIRFLOW_UID:-50000}:0"
+  profiles: [airflow]
+  environment: &settings
+    AIRFLOW__CORE__EXECUTOR: LocalExecutor
+    AIRFLOW__CORE__PARALLELISM: 4                # at most four tasks at the same time
+    AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+    AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_USERS: "ada:admin"
+    AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_PASSWORDS_FILE: /opt/airflow/login/passwords.json
+    AIRFLOW__CORE__EXECUTION_API_SERVER_URL: http://apiserver:8080/execution/
+    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg://airflow:airflow@db/airflow
+    AIRFLOW__API_AUTH__JWT_SECRET: a-secret-for-practice-only-change-it-at-work
+    AIRFLOW__CORE__FERNET_KEY: ""                # at work: a real key, or connections are stored unencrypted
+    AIRFLOW__API__WORKERS: 1
+    AIRFLOW__DAG_PROCESSOR__REFRESH_INTERVAL: 10  # look for new Dag files every ten seconds
+    AIRFLOW__DAG_PROCESSOR__MIN_FILE_PROCESS_INTERVAL: 10
+    AIRFLOW__SCHEDULER__ENABLE_HEALTH_CHECK: "true"
+    # Where our own code finds things.
+    PYTHONPATH: /opt/airflow/work
+    PIPELINE_HOME: /opt/airflow/work
+    DELIVERIES_API_URL: http://api:8000
+    AIRFLOW_CONN_DELIVERY_DB: postgresql://reader:reader@db:5432/delivery
+    AIRFLOW_CONN_DELIVERIES_API: '{"conn_type": "http", "host": "http://api:8000", "password": "practice-key"}'
+  volumes:
+    - ./dags:/opt/airflow/dags
+    - ./logs:/opt/airflow/logs
+    - ./stack/login:/opt/airflow/login
+    - .:/opt/airflow/work
+  depends_on: &after
+    db: {condition: service_healthy}
+    init: {condition: service_completed_successfully}
+  restart: unless-stopped
+
+services:
+  db:
+    image: postgres:18.7
+    environment:
+      POSTGRES_PASSWORD: practice
+    ports: ["127.0.0.1:${DB_PORT:-5433}:5432"]
+    volumes:
+      - db:/var/lib/postgresql
+      - ./sources/db:/docker-entrypoint-initdb.d:ro
+      - ./sources/db:/sources:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "delivery"]
+      interval: 3s
+      timeout: 5s
+      retries: 40
+
+  api:
+    image: python:3.13-slim
+    command: ["python", "-B", "/sources/server.py"]
+    environment:
+      DELIVERIES_API_KEY: practice-key
+    ports: ["127.0.0.1:${API_PORT:-8000}:8000"]
+    volumes:
+      - ./sources/api:/sources:ro
+      - api:/state
+    init: true
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  init:
+    <<: *airflow
+    command: ["bash", "-c", "airflow db migrate && airflow pools set duckdb 1 'DuckDB has one writer at a time'"]
+    depends_on:
+      db: {condition: service_healthy}
+    restart: "no"
+
+  apiserver:
+    <<: *airflow
+    command: api-server
+    ports: ["127.0.0.1:${AIRFLOW_PORT:-8080}:8080"]
+    healthcheck: &health
+      test: ["CMD", "curl", "--fail", "http://localhost:8080/api/v2/monitor/health"]
+      interval: 10s
+      timeout: 10s
+      retries: 20
+      start_period: 30s
+
+  scheduler:
+    <<: *airflow
+    command: scheduler
+    healthcheck:
+      <<: *health
+      test: ["CMD", "curl", "--fail", "http://localhost:8974/health"]
+
+  dagprocessor:
+    <<: *airflow
+    command: dag-processor
+
+  triggerer:
+    <<: *airflow
+    command: triggerer
+
+volumes:
+  db:
+  api:

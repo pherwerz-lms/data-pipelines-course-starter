@@ -1,0 +1,11 @@
+sources:
+  - name: raw
+    schema: raw
+    description: What the sources sent, loaded as text by the pipeline.
+    tables:
+      - name: customers
+      - name: products
+      - name: riders
+      - name: orders
+      - name: order_lines
+      - name: deliveries

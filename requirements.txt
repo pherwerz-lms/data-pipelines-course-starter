@@ -1,0 +1,6 @@
+requests==2.34.2
+jsonschema==4.26.0
+psycopg[binary]==3.3.10
+duckdb==2.0.1
+duckdb-cli==2.0.1
+pytest==9.2.0

@@ -1,0 +1,11 @@
+exposures:
+  - name: sales_dashboard
+    label: Sales per area
+    type: dashboard
+    maturity: medium
+    description: The page that the managers open every morning.
+    owner:
+      name: Halima Bello
+      email: halima@example.com
+    depends_on:
+      - ref('mart_daily_area_sales')

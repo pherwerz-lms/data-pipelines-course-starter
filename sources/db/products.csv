@@ -1,0 +1,99 @@
+id,name,cat,price,seen,gone
+P001,Jollof rice,Rice,2550.00,2026-07-01 00:00:00,f
+P002,Fried rice,Rice,2300.00,2026-07-01 00:00:00,f
+P003,Coconut rice,Rice,4400.00,2026-07-01 00:00:00,f
+P004,Ofada rice and sauce,Rice,4000.00,2026-07-01 00:00:00,f
+P005,White rice and stew,Rice,2450.00,2026-07-01 00:00:00,f
+P006,"Jollof rice, large",Rice,4300.00,2026-07-01 00:00:00,f
+P007,"Fried rice, large",Rice,2400.00,2026-07-01 00:00:00,f
+P008,Party jollof tray,Rice,5100.00,2026-07-01 00:00:00,f
+P009,Rice and beans,Rice,4600.00,2026-07-01 00:00:00,f
+P010,Native rice,Rice,2450.00,2026-07-01 00:00:00,f
+P011,Basmati and curry,Rice,2500.00,2026-07-01 00:00:00,f
+P012,Rice and turkey,Rice,4750.00,2026-07-01 00:00:00,f
+P013,Egusi soup,Soups,5650.00,2026-07-01 00:00:00,f
+P014,Okra soup,Soups,4100.00,2026-07-01 00:00:00,f
+P015,Ogbono soup,Soups,3550.00,2026-07-01 00:00:00,f
+P016,Efo riro,Soups,2600.00,2026-07-01 00:00:00,f
+P017,Bitterleaf soup,Soups,3200.00,2026-07-01 00:00:00,f
+P018,Afang soup,Soups,4550.00,2026-07-01 00:00:00,f
+P019,Banga soup,Soups,5450.00,2026-07-01 00:00:00,f
+P020,Oha soup,Soups,5850.00,2026-07-01 00:00:00,f
+P021,Edikaikong,Soups,5050.00,2026-07-01 00:00:00,f
+P022,"Pepper soup, goat",Soups,4100.00,2026-07-01 00:00:00,f
+P023,"Pepper soup, catfish",Soups,5100.00,2026-07-01 00:00:00,f
+P024,Nsala soup,Soups,4450.00,2026-07-01 00:00:00,f
+P025,Pounded yam,Swallow,1150.00,2026-07-01 00:00:00,f
+P026,Eba,Swallow,550.00,2026-07-01 00:00:00,f
+P027,Amala,Swallow,750.00,2026-07-01 00:00:00,f
+P028,Fufu,Swallow,1400.00,2026-07-01 00:00:00,f
+P029,Semo,Swallow,1250.00,2026-07-01 00:00:00,f
+P030,Wheat swallow,Swallow,700.00,2026-07-01 00:00:00,f
+P031,Tuwo shinkafa,Swallow,1500.00,2026-07-01 00:00:00,f
+P032,Starch,Swallow,1200.00,2026-07-01 00:00:00,f
+P033,"Suya, beef",Grills,4950.00,2026-07-01 00:00:00,f
+P034,"Suya, chicken",Grills,4950.00,2026-07-01 00:00:00,f
+P035,"Suya, ram",Grills,4700.00,2026-07-01 00:00:00,f
+P036,Grilled catfish,Grills,6300.00,2026-07-01 00:00:00,f
+P037,Grilled croaker,Grills,11950.00,2026-07-01 00:00:00,f
+P038,Asun,Grills,6400.00,2026-07-01 00:00:00,f
+P039,Grilled turkey,Grills,11300.00,2026-07-01 00:00:00,f
+P040,Half chicken,Grills,4600.00,2026-07-01 00:00:00,f
+P041,Whole chicken,Grills,6900.00,2026-07-01 00:00:00,f
+P042,Kilishi,Grills,11150.00,2026-07-01 00:00:00,f
+P043,Gizdodo,Grills,7800.00,2026-07-01 00:00:00,f
+P044,Nkwobi,Grills,4050.00,2026-07-01 00:00:00,f
+P045,Meat pie,Snacks,650.00,2026-07-01 00:00:00,f
+P046,Chicken pie,Snacks,2350.00,2026-07-01 00:00:00,f
+P047,Puff-puff,Snacks,1300.00,2026-07-01 00:00:00,f
+P048,Akara,Snacks,1550.00,2026-07-01 00:00:00,f
+P049,Moi moi,Snacks,2350.00,2026-07-01 00:00:00,f
+P050,Chin chin,Snacks,2200.00,2026-07-01 00:00:00,f
+P051,Plantain chips,Snacks,1800.00,2026-07-01 00:00:00,f
+P052,Sausage roll,Snacks,2300.00,2026-07-01 00:00:00,f
+P053,Egg roll,Snacks,650.00,2026-07-01 00:00:00,f
+P054,Buns,Snacks,550.00,2026-07-01 00:00:00,f
+P055,"Samosa, box of six",Snacks,750.00,2026-07-01 00:00:00,f
+P056,"Spring rolls, box of six",Snacks,2350.00,2026-07-01 00:00:00,f
+P057,Boli,Snacks,850.00,2026-07-01 00:00:00,f
+P058,Roasted corn,Snacks,1450.00,2026-07-01 00:00:00,f
+P059,Zobo,Drinks,2050.00,2026-07-01 00:00:00,f
+P060,Kunu,Drinks,1550.00,2026-07-01 00:00:00,f
+P061,Chapman,Drinks,1600.00,2026-07-01 00:00:00,f
+P062,Tiger nut drink,Drinks,1050.00,2026-07-01 00:00:00,f
+P063,"Water, 75 cl",Drinks,500.00,2026-07-01 00:00:00,f
+P064,"Water, 1.5 l",Drinks,1000.00,2026-07-01 00:00:00,f
+P065,Malt drink,Drinks,1850.00,2026-07-01 00:00:00,f
+P066,Orange juice,Drinks,650.00,2026-07-01 00:00:00,f
+P067,Pineapple juice,Drinks,1950.00,2026-07-01 00:00:00,f
+P068,Watermelon juice,Drinks,700.00,2026-07-01 00:00:00,f
+P069,Iced tea,Drinks,1050.00,2026-07-01 00:00:00,f
+P070,Yoghurt drink,Drinks,1150.00,2026-07-01 00:00:00,f
+P071,"Smoothie, mango",Drinks,750.00,2026-07-01 00:00:00,f
+P072,"Smoothie, banana",Drinks,1600.00,2026-07-01 00:00:00,f
+P073,Yam and egg,Breakfast,1900.00,2026-07-01 00:00:00,f
+P074,Akara and pap,Breakfast,3350.00,2026-07-01 00:00:00,f
+P075,Bread and egg,Breakfast,1850.00,2026-07-01 00:00:00,f
+P076,Beans and plantain,Breakfast,2400.00,2026-07-01 00:00:00,f
+P077,Pancakes,Breakfast,1400.00,2026-07-01 00:00:00,f
+P078,Toast and tea,Breakfast,2400.00,2026-07-01 00:00:00,f
+P079,Oats,Breakfast,3550.00,2026-07-01 00:00:00,f
+P080,Indomie and egg,Breakfast,2400.00,2026-07-01 00:00:00,f
+P081,Omelette,Breakfast,3750.00,2026-07-01 00:00:00,f
+P082,Custard and akara,Breakfast,2400.00,2026-07-01 00:00:00,f
+P083,Fried plantain,Sides,700.00,2026-07-01 00:00:00,f
+P084,Coleslaw,Sides,1050.00,2026-07-01 00:00:00,f
+P085,Boiled egg,Sides,1200.00,2026-07-01 00:00:00,f
+P086,Extra beef,Sides,2400.00,2026-07-01 00:00:00,f
+P087,Extra chicken,Sides,550.00,2026-07-01 00:00:00,f
+P088,Extra fish,Sides,2150.00,2026-07-01 00:00:00,f
+P089,Extra stew,Sides,1000.00,2026-07-01 00:00:00,f
+P090,Salad,Sides,1000.00,2026-07-01 00:00:00,f
+P091,Chips,Sides,450.00,2026-07-01 00:00:00,f
+P092,Yam chips,Sides,1400.00,2026-07-01 00:00:00,f
+P093,Sweet potato chips,Sides,600.00,2026-07-01 00:00:00,f
+P094,Ponmo,Sides,500.00,2026-07-01 00:00:00,f
+P001,Jollof rice,Rice,2750.00,2026-07-08 06:30:00,f
+P021,Edikaikong,Soups,5250.00,2026-07-08 06:30:00,f
+P055,"Samosa, box of six",Snacks,950.00,2026-07-08 06:30:00,f
+P095,Peppered snail,Grills,4500.00,2026-07-08 06:30:00,f

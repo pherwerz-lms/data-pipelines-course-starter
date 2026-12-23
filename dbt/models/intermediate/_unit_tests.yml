@@ -1,0 +1,19 @@
+unit_tests:
+  - name: net_amount_takes_off_the_discount
+    model: int_order_lines_priced
+    given:
+      - input: ref('stg_order_lines')
+        rows:
+          - {order_id: O1, line_number: 1, product_id: P1, quantity: 3, unit_price: 500.00, discount_amount: 150.00}
+          - {order_id: O1, line_number: 2, product_id: P9, quantity: 1, unit_price: 200.00, discount_amount: 0.00}
+          - {order_id: O1, line_number: 3, product_id: P1, quantity: 0, unit_price: 500.00, discount_amount: 0.00}
+      - input: ref('int_orders_clean')
+        rows:
+          - {order_id: O1, customer_id: C1, ordered_at: 2026-03-01 12:00:00}
+      - input: ref('stg_products')
+        rows:
+          - {product_id: P1}
+    expect:
+      rows:
+        - {order_id: O1, line_number: 1, net_amount: 1350.00}
+        - {order_id: O1, line_number: 2, net_amount: 200.00}

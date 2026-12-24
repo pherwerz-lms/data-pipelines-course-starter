@@ -23,3 +23,7 @@ docker compose up -d --wait
 You need Docker with Compose, Python 3.13, 8 GB of memory and about 7 GB of free disk space. On Windows work in Ubuntu (WSL 2) with Docker Desktop.
 
 All people, orders, payments and companies in the data are invented. The passwords and keys in these files are for this practice world only. Do not use them anywhere else.
+
+## Licence
+
+The code and the invented data in this repository are under the MIT licence: see `LICENSE`. You may copy, change and publish them, as long as the notice stays.
